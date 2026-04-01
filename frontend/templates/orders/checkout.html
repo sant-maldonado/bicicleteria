@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container my-5">
+    <h2 class="mb-4">Checkout</h2>
+
+    <div class="row g-4">
+        <div class="col-lg-7">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Datos de envío</h5>
+                </div>
+                <div class="card-body">
+                    <form method="post">
+                        {% csrf_token %}
+
+                        <div class="mb-3">
+                            <label for="id_direccion_envio" class="form-label">Dirección de envío</label>
+                            <input type="text" name="direccion_envio" id="id_direccion_envio" class="form-control {% if form.direccion_envio.errors %}is-invalid{% endif %}" value="{{ form.direccion_envio.value|default:'' }}" required>
+                            {% for error in form.direccion_envio.errors %}
+                            <div class="invalid-feedback">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="id_ciudad_envio" class="form-label">Ciudad</label>
+                                <input type="text" name="ciudad_envio" id="id_ciudad_envio" class="form-control {% if form.ciudad_envio.errors %}is-invalid{% endif %}" value="{{ form.ciudad_envio.value|default:'' }}" required>
+                                {% for error in form.ciudad_envio.errors %}
+                                <div class="invalid-feedback">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="id_codigo_postal_envio" class="form-label">Código Postal</label>
+                                <input type="text" name="codigo_postal_envio" id="id_codigo_postal_envio" class="form-control {% if form.codigo_postal_envio.errors %}is-invalid{% endif %}" value="{{ form.codigo_postal_envio.value|default:'' }}" required>
+                                {% for error in form.codigo_postal_envio.errors %}
+                                <div class="invalid-feedback">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="id_notas" class="form-label">Notas (opcional)</label>
+                            <textarea name="notas" id="id_notas" rows="3" class="form-control {% if form.notas.errors %}is-invalid{% endif %}">{{ form.notas.value|default:'' }}</textarea>
+                            {% for error in form.notas.errors %}
+                            <div class="invalid-feedback">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-lg w-100">Confirmar pedido</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Resumen del pedido</h5>
+                </div>
+                <div class="card-body">
+                    <ul class="list-group list-group-flush">
+                        {% for item in items %}
+                        <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                            <div>
+                                <strong>{{ item.bicicleta.nombre }}</strong>
+                                <br>
+                                <small class="text-muted">x{{ item.cantidad }} — ${{ item.bicicleta.precio }} c/u</small>
+                            </div>
+                            <span class="fw-bold">${{ item.subtotal }}</span>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                    <hr>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">Total</h5>
+                        <h5 class="mb-0 text-primary">${{ total }}</h5>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

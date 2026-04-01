@@ -1,0 +1,199 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-lg-4 mb-4">
+            <div class="card shadow">
+                <div class="card-body text-center p-4">
+                    {% if user.perfil.avatar %}
+                    <img src="{{ user.perfil.avatar.url }}" class="rounded-circle mb-3" width="150" height="150" alt="Avatar">
+                    {% else %}
+                    <div class="bg-secondary rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 150px; height: 150px;">
+                        <span class="text-white fs-1">{{ user.first_name.0|default:user.username.0|upper }}</span>
+                    </div>
+                    {% endif %}
+                    <h4>{{ user.get_full_name|default:user.username }}</h4>
+                    <p class="text-muted">{{ user.email }}</p>
+                    <span class="badge bg-success">Miembro desde {{ user.date_joined|date:"d/m/Y" }}</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-8 mb-4">
+            <div class="card shadow mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Editar Perfil</h5>
+                </div>
+                <div class="card-body">
+                    {% if form.errors %}
+                    <div class="alert alert-danger">
+                        <strong>Por favor corrige los siguientes errores:</strong>
+                        <ul class="mb-0 mt-2">
+                            {% for field in form %}
+                                {% for error in field.errors %}
+                                <li>{{ field.label }}: {{ error }}</li>
+                                {% endfor %}
+                            {% endfor %}
+                            {% for error in form.non_field_errors %}
+                            <li>{{ error }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                    {% endif %}
+
+                    <form method="post" enctype="multipart/form-data" novalidate>
+                        {% csrf_token %}
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="id_first_name" class="form-label">Nombre</label>
+                                <input type="text" class="form-control {% if form.first_name.errors %}is-invalid{% endif %}" id="id_first_name" name="first_name" value="{{ form.first_name.value|default_if_none:'' }}">
+                                {% for error in form.first_name.errors %}
+                                <div class="invalid-feedback">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label for="id_last_name" class="form-label">Apellido</label>
+                                <input type="text" class="form-control {% if form.last_name.errors %}is-invalid{% endif %}" id="id_last_name" name="last_name" value="{{ form.last_name.value|default_if_none:'' }}">
+                                {% for error in form.last_name.errors %}
+                                <div class="invalid-feedback">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="id_email" class="form-label">Email</label>
+                            <input type="email" class="form-control {% if form.email.errors %}is-invalid{% endif %}" id="id_email" name="email" value="{{ form.email.value|default_if_none:'' }}">
+                            {% for error in form.email.errors %}
+                            <div class="invalid-feedback">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="id_telefono" class="form-label">Teléfono</label>
+                            <input type="text" class="form-control {% if form.telefono.errors %}is-invalid{% endif %}" id="id_telefono" name="telefono" value="{{ form.telefono.value|default_if_none:'' }}">
+                            {% for error in form.telefono.errors %}
+                            <div class="invalid-feedback">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="id_direccion" class="form-label">Dirección</label>
+                            <input type="text" class="form-control {% if form.direccion.errors %}is-invalid{% endif %}" id="id_direccion" name="direccion" value="{{ form.direccion.value|default_if_none:'' }}">
+                            {% for error in form.direccion.errors %}
+                            <div class="invalid-feedback">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="id_ciudad" class="form-label">Ciudad</label>
+                                <input type="text" class="form-control {% if form.ciudad.errors %}is-invalid{% endif %}" id="id_ciudad" name="ciudad" value="{{ form.ciudad.value|default_if_none:'' }}">
+                                {% for error in form.ciudad.errors %}
+                                <div class="invalid-feedback">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label for="id_provincia" class="form-label">Provincia</label>
+                                <input type="text" class="form-control {% if form.provincia.errors %}is-invalid{% endif %}" id="id_provincia" name="provincia" value="{{ form.provincia.value|default_if_none:'' }}">
+                                {% for error in form.provincia.errors %}
+                                <div class="invalid-feedback">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="id_codigo_postal" class="form-label">Código Postal</label>
+                                <input type="text" class="form-control {% if form.codigo_postal.errors %}is-invalid{% endif %}" id="id_codigo_postal" name="codigo_postal" value="{{ form.codigo_postal.value|default_if_none:'' }}">
+                                {% for error in form.codigo_postal.errors %}
+                                <div class="invalid-feedback">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label for="id_fecha_nacimiento" class="form-label">Fecha de Nacimiento</label>
+                                <input type="date" class="form-control {% if form.fecha_nacimiento.errors %}is-invalid{% endif %}" id="id_fecha_nacimiento" name="fecha_nacimiento" value="{{ form.fecha_nacimiento.value|default_if_none:'' }}">
+                                {% for error in form.fecha_nacimiento.errors %}
+                                <div class="invalid-feedback">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="id_avatar" class="form-label">Avatar</label>
+                            <input type="file" class="form-control {% if form.avatar.errors %}is-invalid{% endif %}" id="id_avatar" name="avatar" accept="image/*">
+                            {% for error in form.avatar.errors %}
+                            <div class="invalid-feedback">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary">Guardar Cambios</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Pedidos Recientes</h5>
+                </div>
+                <div class="card-body">
+                    {% if pedidos_recientes %}
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Pedido</th>
+                                    <th>Fecha</th>
+                                    <th>Total</th>
+                                    <th>Estado</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for pedido in pedidos_recientes %}
+                                <tr>
+                                    <td><a href="{% url 'orders:seguimiento' pedido.id %}">#{{ pedido.id }}</a></td>
+                                    <td>{{ pedido.fecha|date:"d/m/Y" }}</td>
+                                    <td>${{ pedido.total }}</td>
+                                    <td>
+                                        {% if pedido.estado == 'PENDIENTE' %}
+                                        <span class="badge bg-warning text-dark">Pendiente</span>
+                                        {% elif pedido.estado == 'CONFIRMADO' %}
+                                        <span class="badge bg-info">Confirmado</span>
+                                        {% elif pedido.estado == 'EN_PROCESO' %}
+                                        <span class="badge bg-info">En proceso</span>
+                                        {% elif pedido.estado == 'ENVIADO' %}
+                                        <span class="badge bg-primary">Enviado</span>
+                                        {% elif pedido.estado == 'ENTREGADO' %}
+                                        <span class="badge bg-success">Entregado</span>
+                                        {% elif pedido.estado == 'CANCELADO' %}
+                                        <span class="badge bg-danger">Cancelado</span>
+                                        {% else %}
+                                        <span class="badge bg-secondary">{{ pedido.estado }}</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <p class="text-muted text-center mb-0">No tenés pedidos recientes.</p>
+                    {% endif %}
+                </div>
+                {% if pedidos_recientes %}
+                <div class="card-footer text-center">
+                    <a href="{% url 'orders:historial' %}" class="btn btn-outline-primary">Ver Historial Completo</a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
