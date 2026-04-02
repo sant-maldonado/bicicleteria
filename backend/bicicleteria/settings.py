@@ -41,6 +41,9 @@ INSTALLED_APPS = [
     'apps.bikes',
     'apps.accounts',
     'apps.orders',
+    'apps.accesorios',
+    'apps.repuestos',
+    'apps.servicios',
 ]
 
 MIDDLEWARE = [

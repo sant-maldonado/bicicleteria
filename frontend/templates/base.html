@@ -14,17 +14,32 @@
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
         <div class="container">
             <a class="navbar-brand fw-bold" href="{% url 'bikes:catalogo' %}">
-                <i class="bi bi-bicycle"></i> BiciShop
+                <i class="bi bi-bicycle"></i> Bike and Roll
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav me-auto">
-                    <li class="nav-item">
-                        <a class="nav-link" href="{% url 'bikes:catalogo' %}">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
                             <i class="bi bi-grid"></i> Catálogo
                         </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="{% url 'bikes:catalogo' %}">
+                                <i class="bi bi-bicycle"></i> Bicicletas
+                            </a></li>
+                            <li><a class="dropdown-item" href="{% url 'accesorios:catalogo' %}">
+                                <i class="bi bi-tools"></i> Accesorios
+                            </a></li>
+                            <li><a class="dropdown-item" href="{% url 'repuestos:catalogo' %}">
+                                <i class="bi bi-gear"></i> Repuestos
+                            </a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="{% url 'servicios:catalogo' %}">
+                                <i class="bi bi-wrench"></i> Servicios de Taller
+                            </a></li>
+                        </ul>
                     </li>
                 </ul>
                 <ul class="navbar-nav">
@@ -94,19 +109,44 @@
     <footer class="bg-dark text-light py-4 mt-5">
         <div class="container">
             <div class="row">
-                <div class="col-md-4">
-                    <h5><i class="bi bi-bicycle"></i> BiciShop</h5>
-                    <p class="text-muted">Tu bicicletería de confianza. Las mejores bicicletas al mejor precio.</p>
-                </div>
-                <div class="col-md-4">
-                    <h6>Contacto</h6>
-                    <p class="text-muted mb-1"><i class="bi bi-envelope"></i> info@bicishop.com</p>
-                    <p class="text-muted mb-1"><i class="bi bi-telephone"></i> (011) 1234-5678</p>
-                </div>
-                <div class="col-md-4">
-                    <h6>Enlaces</h6>
-                    <a href="{% url 'bikes:catalogo' %}" class="text-muted d-block">Catálogo</a>
-                    <a href="{% url 'orders:carrito' %}" class="text-muted d-block">Carrito</a>
+                <div class="col-md-6 mx-auto">
+                    <button class="btn btn-primary btn-lg w-100 mb-3 fw-bold fs-4 py-3 shadow" type="button" data-bs-toggle="collapse" data-bs-target="#contactoCollapse" aria-expanded="false">
+                        <i class="bi bi-chat-dots fs-3"></i> Contactanos
+                    </button>
+                    <div class="collapse" id="contactoCollapse">
+                        <div class="row g-2">
+                            <div class="col-6">
+                                <a href="https://wa.me/5491112345678" target="_blank" class="btn btn-success w-100 d-flex align-items-center justify-content-center gap-2">
+                                    <i class="bi bi-whatsapp fs-5"></i> WhatsApp
+                                </a>
+                            </div>
+                            <div class="col-6">
+                                <a href="https://instagram.com/bicishop" target="_blank" class="btn w-100 d-flex align-items-center justify-content-center gap-2" style="background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); color: white;">
+                                    <i class="bi bi-instagram fs-5"></i> Instagram
+                                </a>
+                            </div>
+                            <div class="col-6">
+                                <a href="https://facebook.com/bicishop" target="_blank" class="btn btn-primary w-100 d-flex align-items-center justify-content-center gap-2">
+                                    <i class="bi bi-facebook fs-5"></i> Facebook
+                                </a>
+                            </div>
+                            <div class="col-6">
+                                <a href="mailto:info@bicishop.com" class="btn btn-secondary w-100 d-flex align-items-center justify-content-center gap-2">
+                                    <i class="bi bi-envelope fs-5"></i> Email
+                                </a>
+                            </div>
+                            <div class="col-6">
+                                <a href="tel:+541112345678" class="btn btn-info w-100 d-flex align-items-center justify-content-center gap-2 text-white">
+                                    <i class="bi bi-telephone fs-5"></i> Teléfono
+                                </a>
+                            </div>
+                            <div class="col-6">
+                                <a href="https://tiktok.com/@bicishop" target="_blank" class="btn w-100 d-flex align-items-center justify-content-center gap-2" style="background-color: #000; color: white;">
+                                    <i class="bi bi-tiktok fs-5"></i> TikTok
+                                </a>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
             <hr class="my-3">

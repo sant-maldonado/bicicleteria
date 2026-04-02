@@ -1,0 +1,148 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="bg-dark text-white py-5 mb-4">
+  <div class="container text-center">
+    <h1 class="display-4 fw-bold">Repuestos</h1>
+    <p class="lead">Repuestos originales y compatibles para tu bicicleta</p>
+  </div>
+</section>
+
+<div class="container">
+  <div class="row">
+    <aside class="col-lg-3 mb-4">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title fw-bold">Filtrar</h5>
+          <form method="get">
+            <div class="mb-3">
+              <label for="categoria" class="form-label">Categor&iacute;a</label>
+              <select name="categoria" id="categoria" class="form-select">
+                <option value="">Todas</option>
+                {% for cat in categorias %}
+                  <option value="{{ cat.pk }}" {% if request.GET.categoria == cat.pk|stringformat:"s" %}selected{% endif %}>{{ cat.nombre }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="mb-3">
+              <label for="marca" class="form-label">Marca</label>
+              <select name="marca" id="marca" class="form-select">
+                <option value="">Todas</option>
+                {% for m in marcas %}
+                  <option value="{{ m.pk }}" {% if request.GET.marca == m.pk|stringformat:"s" %}selected{% endif %}>{{ m.nombre }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="mb-3">
+              <label for="precio_min" class="form-label">Precio m&iacute;nimo</label>
+              <input type="number" name="precio_min" id="precio_min" class="form-control" value="{{ request.GET.precio_min }}" placeholder="$0">
+            </div>
+            <div class="mb-3">
+              <label for="precio_max" class="form-label">Precio m&aacute;ximo</label>
+              <input type="number" name="precio_max" id="precio_max" class="form-control" value="{{ request.GET.precio_max" placeholder="$999999">
+            </div>
+            <div class="mb-3">
+              <label for="busqueda" class="form-label">Buscar</label>
+              <input type="text" name="busqueda" id="busqueda" class="form-control" value="{{ request.GET.busqueda }}" placeholder="Nombre o marca...">
+            </div>
+            <button type="submit" class="btn btn-primary w-100">
+              <i class="bi bi-search"></i> Aplicar filtros
+            </button>
+            <a href="{% url 'repuestos:catalogo' %}" class="btn btn-outline-secondary w-100 mt-2">Limpiar</a>
+          </form>
+        </div>
+      </div>
+    </aside>
+
+    <main class="col-lg-9">
+      {% if destacados %}
+      <section class="mb-5">
+        <h3 class="fw-bold mb-3"><i class="bi bi-star-fill text-warning"></i> Destacados</h3>
+        <div class="row g-4">
+          {% for item in destacados %}
+          <div class="col-sm-6 col-md-4">
+            <div class="card h-100 shadow-sm border-warning">
+              {% if item.imagen %}
+                <img src="{{ item.imagen.url }}" class="card-img-top" alt="{{ item.nombre }}" style="height:200px; object-fit:cover;">
+              {% else %}
+                <div class="card-img-top bg-secondary d-flex align-items-center justify-content-center text-white" style="height:200px;">
+                  <i class="bi bi-gear fs-1"></i>
+                </div>
+              {% endif %}
+              <div class="card-body d-flex flex-column">
+                <span class="badge bg-warning text-dark mb-2 align-self-start">Destacado</span>
+                <h5 class="card-title">{{ item.nombre }}</h5>
+                <p class="text-muted mb-1">{{ item.marca.nombre }}</p>
+                <p class="fw-bold fs-5 text-primary">${{ item.precio }}</p>
+                <div class="mt-auto">
+                  <a href="{% url 'repuestos:detalle' item.pk %}" class="btn btn-outline-primary btn-sm w-100">Ver detalle</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </section>
+      <hr>
+      {% endif %}
+
+      <h3 class="fw-bold mb-3">Todos los Repuestos</h3>
+      {% if repuestos %}
+      <div class="row g-4">
+        {% for item in repuestos %}
+        <div class="col-sm-6 col-md-4 col-lg-3">
+          <div class="card h-100 shadow-sm">
+            {% if item.imagen %}
+              <img src="{{ item.imagen.url }}" class="card-img-top" alt="{{ item.nombre }}" style="height:200px; object-fit:cover;">
+            {% else %}
+              <div class="card-img-top bg-light d-flex align-items-center justify-content-center text-secondary" style="height:200px;">
+                <i class="bi bi-gear fs-1"></i>
+              </div>
+            {% endif %}
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">{{ item.nombre }}</h5>
+              <p class="text-muted mb-1">{{ item.marca.nombre }}</p>
+              <p class="fw-bold fs-5 text-primary mt-auto">${{ item.precio }}</p>
+              <a href="{% url 'repuestos:detalle' item.pk %}" class="btn btn-outline-primary btn-sm w-100">Ver detalle</a>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+
+      {% if repuestos.has_other_pages %}
+      <nav class="mt-5 d-flex justify-content-center">
+        <ul class="pagination">
+          {% if repuestos.has_previous %}
+            <li class="page-item"><a class="page-link" href="?page={{ repuestos.previous_page_number }}">&laquo; Anterior</a></li>
+          {% else %}
+            <li class="page-item disabled"><span class="page-link">&laquo; Anterior</span></li>
+          {% endif %}
+          {% for num in repuestos.paginator.page_range %}
+            {% if repuestos.number == num %}
+              <li class="page-item active"><span class="page-link">{{ num }}</span></li>
+            {% elif num > repuestos.number|add:'-3' and num < repuestos.number|add:'3' %}
+              <li class="page-item"><a class="page-link" href="?page={{ num }}">{{ num }}</a></li>
+            {% endif %}
+          {% endfor %}
+          {% if repuestos.has_next %}
+            <li class="page-item"><a class="page-link" href="?page={{ repuestos.next_page_number }}">Siguiente &raquo;</a></li>
+          {% else %}
+            <li class="page-item disabled"><span class="page-link">Siguiente &raquo;</span></li>
+          {% endif %}
+        </ul>
+      </nav>
+      {% endif %}
+
+      {% else %}
+      <div class="alert alert-info text-center py-5">
+        <i class="bi bi-info-circle fs-1 d-block mb-3"></i>
+        <h4>No se encontraron repuestos</h4>
+        <p>Prob&aacute; ajustando los filtros de b&uacute;squeda.</p>
+      </div>
+      {% endif %}
+    </main>
+  </div>
+</div>
+{% endblock %}

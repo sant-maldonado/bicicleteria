@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container my-5">
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="{% url 'repuestos:catalogo' %}">Repuestos</a></li>
+      <li class="breadcrumb-item active">{{ repuesto.nombre }}</li>
+    </ol>
+  </nav>
+
+  <div class="row">
+    <div class="col-md-6 mb-4">
+      {% if repuesto.imagen %}
+        <img src="{{ repuesto.imagen.url }}" class="img-fluid rounded" alt="{{ repuesto.nombre }}">
+      {% else %}
+        <div class="bike-detail-img">
+          <i class="bi bi-gear"></i>
+        </div>
+      {% endif %}
+    </div>
+    <div class="col-md-6">
+      <h1 class="fw-bold">{{ repuesto.nombre }}</h1>
+      <p class="text-muted fs-5">{{ repuesto.marca.nombre }}</p>
+      <p class="price-tag">${{ repuesto.precio }}</p>
+      <p>{{ repuesto.descripcion }}</p>
+      <p class="text-muted">
+        {% if repuesto.stock > 0 %}
+          <span class="badge bg-success">En stock ({{ repuesto.stock }})</span>
+        {% else %}
+          <span class="badge bg-danger">Sin stock</span>
+        {% endif %}
+      </p>
+    </div>
+  </div>
+
+  {% if relacionados %}
+  <hr class="my-5">
+  <h3 class="fw-bold mb-3">Repuestos relacionados</h3>
+  <div class="row g-4">
+    {% for item in relacionados %}
+    <div class="col-sm-6 col-md-3">
+      <div class="card h-100 shadow-sm">
+        {% if item.imagen %}
+          <img src="{{ item.imagen.url }}" class="card-img-top" alt="{{ item.nombre }}" style="height:180px; object-fit:cover;">
+        {% else %}
+          <div class="card-img-top bg-light d-flex align-items-center justify-content-center text-secondary" style="height:180px;">
+            <i class="bi bi-gear fs-1"></i>
+          </div>
+        {% endif %}
+        <div class="card-body">
+          <h6 class="card-title">{{ item.nombre }}</h6>
+          <p class="fw-bold text-primary">${{ item.precio }}</p>
+          <a href="{% url 'repuestos:detalle' item.pk %}" class="btn btn-outline-primary btn-sm w-100">Ver</a>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+</div>
+{% endblock %}
